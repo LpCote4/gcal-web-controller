@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Google Calendar Addiction Controller - Configuration</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            text-align: center;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 15px;
+        }
+        
+        h2 {
+            color: #007bff;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        .status-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 30px;
+            border-left: 4px solid #007bff;
+        }
+        
+        .status {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .status.connected {
+            color: #28a745;
+        }
+        
+        .status.disconnected {
+            color: #dc3545;
+        }
+        
+        .btn {
+            background: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-right: 10px;
+            transition: background-color 0.2s;
+        }
+        
+        .btn:hover {
+            background: #0056b3;
+        }
+        
+        .btn:disabled {
+            background: #6c757d;
+            cursor: not-allowed;
+        }
+        
+        .step {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 5px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .step h3 {
+            margin-top: 0;
+            color: #333;
+        }
+        
+        .step ol {
+            padding-left: 20px;
+        }
+        
+        .step li {
+            margin-bottom: 8px;
+        }
+        
+        .code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+        
+        .warning {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 20px 0;
+            color: #856404;
+        }
+        
+        .success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 20px 0;
+            color: #155724;
+        }
+        
+        .copy-button {
+            background: #6c757d;
+            color: white;
+            padding: 5px 10px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-left: 10px;
+        }
+        
+        .copy-button:hover {
+            background: #545b62;
+        }
+        
+        .url-display {
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            border-radius: 3px;
+            padding: 10px;
+            font-family: monospace;
+            word-break: break-all;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Google Calendar Addiction Controller Configuration</h1>
+        
+        <div class="status-section">
+            <div class="status" id="authStatus">Checking authentication...</div>
+            <p id="statusMessage">Checking in progress...</p>
+            <button id="authBtn" class="btn" style="display: none;">Connect now</button>
+            <button id="refreshBtn" class="btn">Refresh status</button>
+        </div>
+        
+        <h2>🚀 Google Calendar Configuration Guide</h2>
+        
+        <div class="warning">
+            <strong>Important:</strong> To use this extension, you must configure access to the Google Calendar API. Follow the steps below carefully.
+        </div>
+        
+        <div class="step">
+            <h3>Step 1: Create a Google Cloud Project</h3>
+            <ol>
+                <li>Go to <a href="https://console.cloud.google.com/" target="_blank">Google Cloud Console</a></li>
+                <li>Click on "Select a project" then "New project"</li>
+                <li>Give your project a name (e.g.: "Google Calendar Addiction Controller")</li>
+                <li>Click on "Create"</li>
+            </ol>
+        </div>
+        
+        <div class="step">
+            <h3>Step 2: Enable Google Calendar API</h3>
+            <ol>
+                <li>In your project, go to "APIs & Services" > "Library"</li>
+                <li>Search for "Google Calendar API"</li>
+                <li>Click on it and press "Enable"</li>
+            </ol>
+        </div>
+        
+        <div class="step">
+            <h3>Step 3: Configure OAuth Consent Screen</h3>
+            <ol>
+                <li>Make sure you're in <strong>Google Cloud Console</strong> (not OAuth Platform)</li>
+                <li>Go to <a href="https://console.cloud.google.com/" target="_blank">Google Cloud Console</a></li>
+                <li>Select your project from the top dropdown</li>
+                <li>In the left menu, go to "APIs & Services" > "OAuth consent screen"</li>
+                <li>If prompted to configure, select "External" as User Type and click "Create"</li>
+                <li>Fill in the OAuth consent screen form:
+                    <ul>
+                        <li>App name: "Google Calendar Addiction Controller"</li>
+                        <li>User support email: select your email from dropdown</li>
+                        <li>Developer contact information: enter your email</li>
+                    </ul>
+                </li>
+                <li>Click "Save and continue" through all steps (Scopes and Test users can be left as default)</li>
+            </ol>
+        </div>
+        
+        <div class="step">
+            <h3>Step 4: Create OAuth Credentials</h3>
+            <ol>
+                <li>Go to "APIs & Services" > "Credentials"</li>
+                <li>Click "Create credentials" > "OAuth 2.0 Client ID"</li>
+                <li>Choose "Web application"</li>
+                <li>Name: "Google Calendar Addiction Controller Extension"</li>
+                <li>In "Authorized JavaScript origins", add:<br>
+                    <div class="url-display">
+                        <span id="extensionOrigin">chrome-extension://EXTENSION_ID</span>
+                        <button class="copy-button" onclick="copyToClipboard('extensionOrigin')">Copier</button>
+                    </div>
+                </li>
+                <li>Dans "URI de redirection autorisés", ajoutez :<br>
+                    <div class="url-display">
+                        <span id="redirectUri">https://EXTENSION_ID.chromiumapp.org/</span>
+                        <button class="copy-button" onclick="copyToClipboard('redirectUri')">Copier</button>
+                    </div>
+                </li>
+                <li>Cliquez sur "Créer"</li>
+            </ol>
+            
+            <div class="warning">
+                <strong>Note :</strong> Remplacez "EXTENSION_ID" par l'ID réel de votre extension Firefox. Vous pouvez le trouver dans about:debugging > "Cette extension Firefox" > "ID interne".
+            </div>
+        </div>
+        
+            <div class="warning">
+            <strong>Firefox :</strong> Cette extension utilise une authentification OAuth spéciale pour Firefox. Consultez le fichier FIREFOX.md pour les détails de configuration.
+        </div>
+        
+        <div class="step">
+            <h3>Étape 5 : Configurer l'extension</h3>
+            <ol>
+                <li>Copiez le "Client ID" généré à l'étape 4</li>
+                <li>Ouvrez le fichier <span class="code">config.js</span> de l'extension</li>
+                <li>Remplacez <span class="code">VOTRE_CLIENT_ID.apps.googleusercontent.com</span> par votre Client ID</li>
+                <li>Rechargez l'extension dans Firefox</li>
+                <li>Revenez sur cette page et testez la connexion</li>
+            </ol>
+        </div>
+        
+        <div class="success" style="display: none;" id="successMessage">
+            <strong>✅ Parfait !</strong> Votre extension est maintenant configurée et connectée à Google Calendar.
+        </div>
+        
+        <h2>🎯 Comment utiliser l'extension</h2>
+        
+        <div class="step">
+            <h3>Ajouter des plateformes à bloquer</h3>
+            <ol>
+                <li>Cliquez sur l'icône de l'extension dans la barre d'outils</li>
+                <li>Utilisez le bouton "Ajouter une plateforme"</li>
+                <li>Entrez le nom et les domaines à bloquer</li>
+            </ol>
+        </div>
+        
+        <div class="step">
+            <h3>Débloquer temporairement avec Google Calendar</h3>
+            <ol>
+                <li>Ouvrez Google Calendar</li>
+                <li>Créez un événement avec le nom de la plateforme dans le titre</li>
+                <li>Exemple : "Pause youtube" ou "Regarder YouTube" pour débloquer YouTube</li>
+                <li>Définissez l'heure de début et de fin</li>
+                <li>La plateforme sera automatiquement débloquée pendant cette période</li>
+            </ol>
+        </div>
+        
+        <h2>🔧 Dépannage</h2>
+        
+        <div class="step">
+            <h3>Problèmes courants</h3>
+            <ul>
+                <li><strong>Erreur d'authentification :</strong> Vérifiez que le Client ID est correct dans manifest.json</li>
+                <li><strong>Pas de déblocage :</strong> Assurez-vous que le nom de la plateforme est bien dans le titre de l'événement</li>
+                <li><strong>Extension non fonctionnelle :</strong> Rechargez l'extension après avoir modifié manifest.json</li>
+            </ul>
+        </div>
+    </div>
+    
+    <script src="options.js"></script>
+</body>
+</html>
