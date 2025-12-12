@@ -160,6 +160,35 @@
             <button id="refreshBtn" class="btn">Refresh status</button>
         </div>
         
+        <h2>⚙️ Configuration des redirections</h2>
+        
+        <div class="step">
+            <h3>Lien de redirection au blocage</h3>
+            <p>Choisissez vers quel lien vous serez redirigé quand un site bloqué est visité :</p>
+            <form id="redirectForm" style="margin-top: 15px;">
+                <div style="margin-bottom: 15px;">
+                    <label style="display: flex; align-items: center; margin-bottom: 10px; cursor: pointer;">
+                        <input type="radio" name="redirectChoice" value="calendar" checked style="margin-right: 10px;">
+                        <strong>Google Calendar</strong> (par défaut)
+                    </label>
+                    <label style="display: flex; align-items: center; margin-bottom: 10px; cursor: pointer;">
+                        <input type="radio" name="redirectChoice" value="custom" style="margin-right: 10px;">
+                        Lien personnalisé
+                    </label>
+                </div>
+                
+                <div id="customUrlSection" style="display: none; margin-top: 15px;">
+                    <label for="customUrl" style="display: block; margin-bottom: 5px;">URL personnalisée :</label>
+                    <input type="url" id="customUrl" placeholder="https://exemple.com" 
+                           style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px;">
+                    <small style="color: #666; display: block; margin-top: 5px;">Entrez une URL complète (par exemple: https://www.exemple.com)</small>
+                </div>
+                
+                <button type="button" class="btn" id="saveRedirectBtn" style="margin-top: 15px;">Enregistrer la configuration</button>
+                <span id="redirectMessage" style="margin-left: 10px; color: #28a745; font-weight: bold; display: none;">✓ Enregistré</span>
+            </form>
+        </div>
+        
         <h2>🚀 Google Calendar Configuration Guide</h2>
         
         <div class="warning">

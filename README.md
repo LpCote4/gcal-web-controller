@@ -97,6 +97,22 @@ The extension includes these platforms by default:
 - **Twitter/X**: `twitter.com`, `x.com`
 - **Reddit**: `reddit.com`
 
+### Configuring the Redirect Page
+
+When a blocked site is accessed, you can choose where to be redirected:
+
+1. **Open the extension settings** (click the extension icon → Settings)
+2. **Choose a redirect option**:
+   - **Google Calendar** (default) - Opens your Google Calendar at https://calendar.google.com/
+   - **Custom URL** - Enter any URL of your choice (e.g., your productivity app, a motivational page, etc.)
+3. **Click "Save Configuration"** to apply your choice
+
+The blocked page shows:
+- A friendly notification that the site is blocked
+- A 5-second countdown before automatic redirect
+- Buttons to redirect immediately or go back
+- A helpful tip on how to unblock sites using calendar events
+
 ## 🛠️ Technical Overview
 
 ### Architecture

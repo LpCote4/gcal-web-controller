@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Site Bloqué - Google Calendar Addiction Controller</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            max-width: 500px;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        .domain {
+            color: #667eea;
+            font-weight: bold;
+            word-break: break-all;
+        }
+        
+        p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+        
+        .redirect-message {
+            background: #f0f4ff;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+            color: #333;
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-secondary {
+            background: #e0e0e0;
+            color: #333;
+        }
+        
+        .btn-secondary:hover {
+            background: #d0d0d0;
+        }
+        
+        .timer {
+            color: #999;
+            font-size: 14px;
+            margin-top: 20px;
+        }
+        
+        .info-box {
+            background: #f9f9f9;
+            border-radius: 6px;
+            padding: 15px;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="icon">⛔</div>
+        <h1>Site Bloqué</h1>
+        <p>
+            Le site <span class="domain" id="blockedDomain">exemple.com</span> est actuellement bloqué.
+        </p>
+        
+        <div class="redirect-message">
+            Vous serez redirigé dans <span id="countdown">5</span> secondes vers votre calendrier...
+        </div>
+        
+        <div class="buttons">
+            <button class="btn btn-primary" id="redirectBtn" onclick="redirect()">
+                Aller au calendrier maintenant
+            </button>
+            <button class="btn btn-secondary" onclick="goBack()">
+                Retour
+            </button>
+        </div>
+        
+        <div class="info-box">
+            <strong>💡 Comment débloquer ce site ?</strong><br>
+            Créez un événement dans votre Google Calendar avec le nom de ce site pour le débloquer temporairement pendant cet événement.
+        </div>
+        
+        <div class="timer" id="timerMessage"></div>
+    </div>
+    
+    <script src="blocked.js"></script>
+</body>
+</html>

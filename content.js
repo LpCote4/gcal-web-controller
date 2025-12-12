@@ -20,7 +20,7 @@
                                  '?domain=' + encodeURIComponent(domain) +
                                  '&url=' + encodeURIComponent(url);
             
-            window.location.replace(blockedPageUrl);
+            window.location.href = blockedPageUrl;
         }
     } catch (error) {
         console.error('Content script error:', error);

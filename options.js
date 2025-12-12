@@ -1,5 +1,5 @@
 // options.js - Script pour la page d'options/configuration
-// Compatible Firefox WebExtensions
+// Compatible Chrome/Firefox
 
 // Éléments DOM
 const authStatus = document.getElementById('authStatus');
@@ -10,11 +10,20 @@ const successMessage = document.getElementById('successMessage');
 const extensionOrigin = document.getElementById('extensionOrigin');
 const redirectUri = document.getElementById('redirectUri');
 
+// Éléments de redirection
+const redirectForm = document.getElementById('redirectForm');
+const redirectChoice = document.querySelectorAll('input[name="redirectChoice"]');
+const customUrlSection = document.getElementById('customUrlSection');
+const customUrl = document.getElementById('customUrl');
+const saveRedirectBtn = document.getElementById('saveRedirectBtn');
+const redirectMessage = document.getElementById('redirectMessage');
+
 // Initialiser la page
 document.addEventListener('DOMContentLoaded', () => {
     checkAuthStatus();
     updateExtensionUrls();
     setupEventListeners();
+    loadRedirectConfig();
 });
 
 // Mettre à jour les URLs avec l'ID de l'extension
@@ -24,13 +33,13 @@ function updateExtensionUrls() {
     const extensionId = 'VOTRE_EXTENSION_ID';
     
     // Récupérer l'ID réel de l'extension si possible
-    if (browser.runtime && browser.runtime.id) {
-        const realId = browser.runtime.id;
-        extensionOrigin.textContent = `moz-extension://${realId}`;
-        redirectUri.textContent = `moz-extension://${realId}/`;
+    if (chrome.runtime && chrome.runtime.id) {
+        const realId = chrome.runtime.id;
+        extensionOrigin.textContent = `chrome-extension://${realId}`;
+        redirectUri.textContent = `https://${realId}.chromiumapp.org/`;
     } else {
-        extensionOrigin.textContent = `moz-extension://${extensionId}`;
-        redirectUri.textContent = `moz-extension://${extensionId}/`;
+        extensionOrigin.textContent = `chrome-extension://${extensionId}`;
+        redirectUri.textContent = `https://${extensionId}.chromiumapp.org/`;
     }
 }
 
@@ -38,6 +47,60 @@ function updateExtensionUrls() {
 function setupEventListeners() {
     authBtn.addEventListener('click', authenticate);
     refreshBtn.addEventListener('click', checkAuthStatus);
+    
+    // Écouteurs pour la redirection
+    redirectChoice.forEach(radio => {
+        radio.addEventListener('change', (e) => {
+            customUrlSection.style.display = e.target.value === 'custom' ? 'block' : 'none';
+        });
+    });
+    
+    saveRedirectBtn.addEventListener('click', saveRedirectConfig);
+}
+
+// Charger la configuration de redirection
+function loadRedirectConfig() {
+    chrome.storage.sync.get(['redirectUrl'], (result) => {
+        if (result.redirectUrl && result.redirectUrl !== 'https://calendar.google.com/') {
+            // URL personnalisée
+            document.querySelector('input[value="custom"]').checked = true;
+            customUrl.value = result.redirectUrl;
+            customUrlSection.style.display = 'block';
+        } else {
+            // Calendrier Google (par défaut)
+            document.querySelector('input[value="calendar"]').checked = true;
+            customUrlSection.style.display = 'none';
+        }
+    });
+}
+
+// Enregistrer la configuration de redirection
+function saveRedirectConfig() {
+    const choice = document.querySelector('input[name="redirectChoice"]:checked').value;
+    let redirectUrl = 'https://calendar.google.com/';
+    
+    if (choice === 'custom') {
+        const url = customUrl.value.trim();
+        if (!url) {
+            alert('Veuillez entrer une URL');
+            return;
+        }
+        if (!url.startsWith('http://') && !url.startsWith('https://')) {
+            alert('L\'URL doit commencer par http:// ou https://');
+            return;
+        }
+        redirectUrl = url;
+    }
+    
+    chrome.storage.sync.set({ redirectUrl }, () => {
+        // Afficher le message de confirmation
+        redirectMessage.style.display = 'inline';
+        redirectMessage.textContent = '✓ Configuration enregistrée';
+        
+        setTimeout(() => {
+            redirectMessage.style.display = 'none';
+        }, 3000);
+    });
 }
 
 // Vérifier le statut d'authentification
@@ -46,7 +109,7 @@ async function checkAuthStatus() {
     refreshBtn.textContent = 'Vérification...';
     
     try {
-        const response = await browser.runtime.sendMessage({ action: 'checkAuth' });
+        const response = await chrome.runtime.sendMessage({ action: 'checkAuth' });
         
         if (response && response.authenticated) {
             authStatus.textContent = '✅ Connecté à Google Calendar';
@@ -78,7 +141,7 @@ async function authenticate() {
     authBtn.textContent = 'Connexion en cours...';
     
     try {
-        const response = await browser.runtime.sendMessage({ action: 'authenticate' });
+        const response = await chrome.runtime.sendMessage({ action: 'authenticate' });
         
         if (response && response.success) {
             checkAuthStatus();

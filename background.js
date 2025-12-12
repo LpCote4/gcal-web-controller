@@ -19,12 +19,17 @@ chrome.runtime.onInstalled.addListener(() => {
     console.log('Google Calendar Addiction Controller installed');
     
     // Load default platforms if they don't exist
-    chrome.storage.sync.get(['blacklistedPlatforms'], (result) => {
+    chrome.storage.sync.get(['blacklistedPlatforms', 'redirectUrl'], (result) => {
         if (!result.blacklistedPlatforms) {
             chrome.storage.sync.set({ blacklistedPlatforms: DEFAULT_PLATFORMS });
             blacklistedPlatforms = DEFAULT_PLATFORMS;
         } else {
             blacklistedPlatforms = result.blacklistedPlatforms;
+        }
+        
+        // Initialize redirect URL if not set
+        if (!result.redirectUrl) {
+            chrome.storage.sync.set({ redirectUrl: 'https://calendar.google.com/' });
         }
     });
     
